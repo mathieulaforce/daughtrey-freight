@@ -1,0 +1,17 @@
+{% if model %}
+<style>
+  div {
+    display: flex;
+    gap: 20px;
+    label {
+      font-weight: bold;
+    }
+  }
+</style>
+<section>
+  <div><label>Id</label> <span>{{model.id}}</span></div>
+  <div><label>name</label> <span>{{model.name}}</span></div>
+  <div><label>max_weight_kg</label> <span>{{model.max_weight_kg}}</span></div>
+  <div><label>status</label> <span>{{model.status}}</span></div>
+</section>
+{% endif %}

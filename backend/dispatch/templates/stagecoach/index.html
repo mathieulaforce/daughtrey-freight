@@ -1,0 +1,13 @@
+{% if model %}
+<ul>
+  {% for stageCoach in model %}
+  <li>
+    <a href="/dispatch/stage-coaches/{{ stageCoach.id }}/"
+      >{{ stageCoach.name }}</a
+    >
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No stage coaches are available.</p>
+{% endif %}
