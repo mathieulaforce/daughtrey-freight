@@ -1,5 +1,5 @@
 from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
 from .models import StageCoach
 
@@ -11,8 +11,13 @@ def stageCoaches(request):
 
 
 def stageCoachDetails(request, id):
-    try:
-        stageCoach = StageCoach.objects.get(pk=id)
-    except StageCoach.DoesNotExist:
-        raise Http404("stage coach not found")
+    stageCoach = get_object_or_404(StageCoach, id=id)
     return render(request, "stagecoach/detail.html", {"model": stageCoach})
+
+
+# def stageCoachDetails(request, id):
+#     try:
+#         stageCoach = StageCoach.objects.get(pk=id)
+#     except StageCoach.DoesNotExist:
+#         raise Http404("stage coach not found")
+#     return render(request, "stagecoach/detail.html", {"model": stageCoach})

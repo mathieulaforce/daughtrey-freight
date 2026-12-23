@@ -7,3 +7,8 @@ dependencies = [
 ]
 [tool.ruff.lint.per-file-ignores]
 "*/models.py" = ["RUF012"]
+
+[dependency-groups]
+dev = [
+    "django-stubs>=6.1.3",
+]

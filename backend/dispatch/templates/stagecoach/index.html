@@ -2,7 +2,7 @@
 <ul>
   {% for stageCoach in model %}
   <li>
-    <a href="/dispatch/stage-coaches/{{ stageCoach.id }}/"
+    <a href="{% url 'dispatch:stage-coaches-detail' stageCoach.id %}"
       >{{ stageCoach.name }}</a
     >
   </li>
