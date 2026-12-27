@@ -1,0 +1,34 @@
+import strawberry_django
+from strawberry import auto
+
+from . import models
+
+# https://strawberry.rocks/docs/django
+
+
+@strawberry_django.type(models.StageCoach)
+class StageCoach:
+    id: auto
+    name: auto
+    max_weight_kg: auto
+    status: auto
+    routes: list["Route"]
+
+
+@strawberry_django.type(models.Route)
+class Route:
+    id: auto
+    code: auto
+    status: auto
+    stageCoach: StageCoach
+    stops: list["Stop"]
+
+
+@strawberry_django.type(models.Stop)
+class Stop:
+    id: auto
+    sequence: auto
+    location: auto
+    planned_eta: auto
+    actual_eta: auto
+    route: Route
