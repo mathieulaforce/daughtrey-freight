@@ -66,6 +66,19 @@ export type StageCoachOrder =
   {   maxWeightKg: Ordering; name?: never; }
   |  { maxWeightKg?: never;   name: Ordering; };
 
+export type StopFilter = {
+  AND?: StopFilter | null | undefined;
+  DISTINCT?: boolean | null | undefined;
+  NOT?: StopFilter | null | undefined;
+  OR?: StopFilter | null | undefined;
+  location?: StrFilterLookup | null | undefined;
+  sequence?: IntComparisonFilterLookup | null | undefined;
+};
+
+export type StopOrder =
+  {   plannedEta: Ordering; sequence?: never; }
+  |  { plannedEta?: never;   sequence: Ordering; };
+
 export type StrFilterLookup = {
   /** Case-sensitive containment test. Filter will be skipped on `null` value */
   contains?: string | null | undefined;
@@ -124,3 +137,12 @@ export type StageCoachesQueryVariables = Exact<{
 
 
 export type StageCoachesQuery = { stageCoaches: { __typename: 'StageCoachOffsetPaginated', totalCount: number, results: Array<{ __typename: 'StageCoach', id: string, name: string, maxWeightKg: number, status: string, routes: Array<{ __typename: 'Route', id: string, code: string }> }> } };
+
+export type StopsQueryVariables = Exact<{
+  pagination?: OffsetPaginationInput | null | undefined;
+  filters?: StopFilter | null | undefined;
+  order?: StopOrder | null | undefined;
+}>;
+
+
+export type StopsQuery = { stops: { __typename: 'StopOffsetPaginated', totalCount: number, results: Array<{ __typename: 'Stop', id: string, sequence: number, location: string, plannedEta: string, actualEta: string | null, route: { __typename: 'Route', id: string, code: string } }> } };
