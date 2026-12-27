@@ -8,6 +8,8 @@
   --color-text: light-dark(#1d1e20, #ececea);
   --color-text-muted: light-dark(#5b5d62, #a9abb1);
   --color-accent: light-dark(#9a4a12, #e59a5c);
+  --color-control-border: light-dark(#85868a, #7d8088);
+  --color-danger: light-dark(#b3261e, #f2918a);
 
   font-family: system-ui, sans-serif;
   line-height: 1.5;
@@ -32,4 +34,23 @@ a {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+:where(button, input, select) {
+  min-block-size: 2.5rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: 0.25rem;
+  background: var(--color-bg);
+  color: inherit;
+  font: inherit;
+}
+
+:where(button) {
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
 }

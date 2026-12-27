@@ -1,0 +1,39 @@
+.wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  thead th {
+    background: var(--color-surface);
+    font-size: 0.875rem;
+  }
+
+  tbody :is(th, td) {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  tr > th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+  }
+
+  tbody th {
+    min-inline-size: 9rem;
+    background: var(--color-bg);
+    font-weight: 500;
+    white-space: normal;
+  }
+}

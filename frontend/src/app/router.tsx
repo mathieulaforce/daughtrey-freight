@@ -17,6 +17,14 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: paths.stageCoachDetail,
+        lazy: async () => {
+          const { StageCoachDetailPage } =
+            await import("@/features/stage-coaches");
+          return { Component: StageCoachDetailPage };
+        },
+      },
+      {
         path: paths.routes,
         lazy: async () => {
           const { FreightRoutesPage } =

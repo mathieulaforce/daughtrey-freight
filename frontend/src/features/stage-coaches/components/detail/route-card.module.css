@@ -1,0 +1,16 @@
+.card {
+  margin-block-end: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.status {
+  margin: 0 0 0.75rem;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,22 @@
+.badge {
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--color-hover);
+  font-size: 0.875rem;
+  white-space: nowrap;
+
+  &[data-status="AVAILABLE"] {
+    background: light-dark(#dcefdf, #1f3b27);
+    color: light-dark(#1b5128, #a9dcb5);
+  }
+
+  &[data-status="IN_TRANSIT"] {
+    background: light-dark(#dce8f6, #1d3350);
+    color: light-dark(#1c4470, #abcdf2);
+  }
+
+  &[data-status="MAINTENANCE"] {
+    background: light-dark(#f8e6cd, #46310f);
+    color: light-dark(#6e420a, #efc98d);
+  }
+}
