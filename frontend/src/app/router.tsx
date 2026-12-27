@@ -33,6 +33,14 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: paths.routeDetail,
+        lazy: async () => {
+          const { FreightRouteDetailPage } =
+            await import("@/features/freight-routes");
+          return { Component: FreightRouteDetailPage };
+        },
+      },
+      {
         path: paths.stops,
         lazy: async () => {
           const { StopsPage } = await import("@/features/stops");

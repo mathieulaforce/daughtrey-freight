@@ -39,6 +39,19 @@ export type Ordering =
   | 'DESC_NULLS_FIRST'
   | 'DESC_NULLS_LAST';
 
+export type RouteFilter = {
+  AND?: RouteFilter | null | undefined;
+  DISTINCT?: boolean | null | undefined;
+  NOT?: RouteFilter | null | undefined;
+  OR?: RouteFilter | null | undefined;
+  code?: StrFilterLookup | null | undefined;
+  status?: StrFilterLookup | null | undefined;
+};
+
+export type RouteOrder =
+  {   code: Ordering; status?: never; }
+  |  { code?: never;   status: Ordering; };
+
 export type StageCoachFilter = {
   AND?: StageCoachFilter | null | undefined;
   DISTINCT?: boolean | null | undefined;
@@ -79,6 +92,22 @@ export type StrFilterLookup = {
   /** Case-sensitive starts-with. Filter will be skipped on `null` value */
   startsWith?: string | null | undefined;
 };
+
+export type FreightRouteQueryVariables = Exact<{
+  id: string | number;
+}>;
+
+
+export type FreightRouteQuery = { route: { __typename: 'Route', id: string, code: string, status: string, stageCoach: { __typename: 'StageCoach', id: string, name: string }, stops: Array<{ __typename: 'Stop', id: string, sequence: number, location: string, plannedEta: string }> } | null };
+
+export type FreightRoutesQueryVariables = Exact<{
+  pagination?: OffsetPaginationInput | null | undefined;
+  filters?: RouteFilter | null | undefined;
+  order?: RouteOrder | null | undefined;
+}>;
+
+
+export type FreightRoutesQuery = { routes: { __typename: 'RouteOffsetPaginated', totalCount: number, results: Array<{ __typename: 'Route', id: string, code: string, status: string, stageCoach: { __typename: 'StageCoach', id: string, name: string }, stops: Array<{ __typename: 'Stop', id: string }> }> } };
 
 export type StageCoachQueryVariables = Exact<{
   id: string | number;
