@@ -14,6 +14,10 @@ class StageCoach:
     status: auto
     routes: list["Route"]
 
+    @classmethod
+    def get_queryset(cls, queryset, info, **kwargs):
+        return queryset.order_by("name", "id")
+
 
 @strawberry_django.type(models.Route)
 class Route:
@@ -22,6 +26,10 @@ class Route:
     status: auto
     stageCoach: StageCoach
     stops: list["Stop"]
+
+    @classmethod
+    def get_queryset(cls, queryset, info, **kwargs):
+        return queryset.order_by("code", "id")
 
 
 @strawberry_django.type(models.Stop)
@@ -32,3 +40,7 @@ class Stop:
     planned_eta: auto
     actual_eta: auto
     route: Route
+
+    @classmethod
+    def get_queryset(cls, queryset, info, **kwargs):
+        return queryset.order_by("route__code", "sequence", "id")
