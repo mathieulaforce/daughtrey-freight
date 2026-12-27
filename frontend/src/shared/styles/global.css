@@ -17,6 +17,28 @@
   background: var(--color-bg);
 }
 
+[data-status] {
+  --status-color: light-dark(#6b6c70, #c4c6cc);
+}
+
+:is([data-status="AVAILABLE"], [data-status="COMPLETED"]) {
+  --status-color: light-dark(#00b894, #00a888);
+  --status-badge-bg: light-dark(#dcefdf, #1f3b27);
+  --status-badge-text: light-dark(#1b5128, #a9dcb5);
+}
+
+:is([data-status="IN_TRANSIT"], [data-status="ACTIVE"]) {
+  --status-color: light-dark(#257de0, #338ced);
+  --status-badge-bg: light-dark(#dce8f6, #1d3350);
+  --status-badge-text: light-dark(#1c4470, #abcdf2);
+}
+
+:is([data-status="MAINTENANCE"], [data-status="DELAYED"]) {
+  --status-color: light-dark(#f47230, #e76624);
+  --status-badge-bg: light-dark(#f8e6cd, #46310f);
+  --status-badge-text: light-dark(#6e420a, #efc98d);
+}
+
 *,
 *::before,
 *::after {

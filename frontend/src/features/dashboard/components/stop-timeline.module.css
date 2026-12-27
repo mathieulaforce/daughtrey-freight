@@ -1,0 +1,77 @@
+.container {
+  container-type: inline-size;
+}
+
+.timeline {
+  --dot: 0.875rem;
+
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  position: relative;
+  padding-inline-start: 1.75rem;
+  padding-block-end: 1rem;
+  font-size: 0.875rem;
+
+  /* The dot */
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0.2rem;
+    inset-inline-start: 0;
+    inline-size: var(--dot);
+    block-size: var(--dot);
+    border: 2px solid var(--color-control-border);
+    border-radius: 50%;
+    background: var(--color-bg);
+  }
+
+  /* The line from the previous stop */
+  &:not(:first-child)::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(-100% + 0.2rem) auto;
+    inset-inline-start: calc(var(--dot) / 2 - 1px);
+    inline-size: 2px;
+    block-size: 100%;
+    background: var(--color-border);
+  }
+
+  &[data-due="true"]::before {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+
+  &[data-due="true"]::after {
+    background: var(--color-accent);
+  }
+}
+
+.eta {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+@container (width >= 40rem) {
+  .timeline {
+    grid-auto-columns: minmax(8rem, 1fr);
+    grid-auto-flow: column;
+    overflow-x: auto;
+  }
+
+  .stop {
+    padding: 1.5rem 0.75rem 0 0;
+
+    &:not(:first-child)::after {
+      inset-block: calc(0.2rem + var(--dot) / 2 - 1px) auto;
+      inset-inline-start: -100%;
+      inline-size: 100%;
+      block-size: 2px;
+    }
+  }
+}

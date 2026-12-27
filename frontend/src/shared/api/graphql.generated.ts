@@ -106,6 +106,11 @@ export type StrFilterLookup = {
   startsWith?: string | null | undefined;
 };
 
+export type DashboardQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DashboardQuery = { AVAILABLE: { __typename: 'StageCoachOffsetPaginated', totalCount: number }, IN_TRANSIT: { __typename: 'StageCoachOffsetPaginated', totalCount: number }, MAINTENANCE: { __typename: 'StageCoachOffsetPaginated', totalCount: number }, PLANNED: { __typename: 'RouteOffsetPaginated', totalCount: number }, ACTIVE: { __typename: 'RouteOffsetPaginated', totalCount: number }, DELAYED: { __typename: 'RouteOffsetPaginated', totalCount: number }, COMPLETED: { __typename: 'RouteOffsetPaginated', totalCount: number }, underWay: { __typename: 'RouteOffsetPaginated', results: Array<{ __typename: 'Route', id: string, code: string, status: string, stageCoach: { __typename: 'StageCoach', id: string, name: string }, stops: Array<{ __typename: 'Stop', id: string, location: string, plannedEta: string }> }> } };
+
 export type FreightRouteQueryVariables = Exact<{
   id: string | number;
 }>;

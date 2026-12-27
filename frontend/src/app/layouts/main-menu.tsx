@@ -3,6 +3,7 @@ import { paths } from "@/shared/constants/paths";
 import styles from "./main-menu.module.css";
 
 const menuItems = [
+  { label: "Dashboard", to: paths.dashboard },
   { label: "Stage coaches", to: paths.stageCoaches },
   { label: "Routes", to: paths.routes },
   { label: "Stops", to: paths.stops },

@@ -1,22 +1,8 @@
 .badge {
   padding: 0.125rem 0.5rem;
   border-radius: 0.25rem;
-  background: var(--color-hover);
+  background: var(--status-badge-bg, var(--color-hover));
+  color: var(--status-badge-text, inherit);
   font-size: 0.875rem;
   white-space: nowrap;
-
-  &:is([data-status="AVAILABLE"], [data-status="COMPLETED"]) {
-    background: light-dark(#dcefdf, #1f3b27);
-    color: light-dark(#1b5128, #a9dcb5);
-  }
-
-  &:is([data-status="IN_TRANSIT"], [data-status="ACTIVE"]) {
-    background: light-dark(#dce8f6, #1d3350);
-    color: light-dark(#1c4470, #abcdf2);
-  }
-
-  &:is([data-status="MAINTENANCE"], [data-status="DELAYED"]) {
-    background: light-dark(#f8e6cd, #46310f);
-    color: light-dark(#6e420a, #efc98d);
-  }
 }

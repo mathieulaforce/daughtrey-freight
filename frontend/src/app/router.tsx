@@ -8,7 +8,14 @@ export const router = createBrowserRouter([
     Component: AppLayout,
     HydrateFallback: () => null,
     children: [
-      { index: true, element: <Navigate to={paths.stageCoaches} replace /> },
+      { index: true, element: <Navigate to={paths.dashboard} replace /> },
+      {
+        path: paths.dashboard,
+        lazy: async () => {
+          const { DashboardPage } = await import("@/features/dashboard");
+          return { Component: DashboardPage };
+        },
+      },
       {
         path: paths.stageCoaches,
         lazy: async () => {
