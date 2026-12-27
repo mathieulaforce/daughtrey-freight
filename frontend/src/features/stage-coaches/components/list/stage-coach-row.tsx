@@ -3,6 +3,7 @@ import { StatusBadge } from "@/shared/components/status-badge";
 import { stageCoachStatuses } from "@/shared/constants/stage-coach-status";
 import type { StageCoachListItem } from "../../api/stage-coaches-query";
 import { formatWeight } from "../../format-weight";
+import { RouteLinks } from "./route-links";
 
 type StageCoachRowProps = {
   stageCoach: StageCoachListItem;
@@ -20,7 +21,9 @@ export function StageCoachRow({ stageCoach }: StageCoachRowProps) {
         <StatusBadge statuses={stageCoachStatuses} status={status} />
       </td>
       <td>{formatWeight(maxWeightKg)}</td>
-      <td>{routes.map((route) => route.code).join(", ") || "None"}</td>
+      <td>
+        <RouteLinks routes={routes} />
+      </td>
     </tr>
   );
 }

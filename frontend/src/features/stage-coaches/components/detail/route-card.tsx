@@ -1,3 +1,4 @@
+import { RouteLink } from "@/shared/components/route-link";
 import { StatusBadge } from "@/shared/components/status-badge";
 import { StopList } from "@/shared/components/stop-list";
 import { routeStatuses } from "@/shared/constants/route-status";
@@ -12,7 +13,7 @@ export function RouteCard({ route }: RouteCardProps) {
   return (
     <article className={styles.card}>
       <h3 className={styles.title}>
-        {route.code}
+        <RouteLink route={route} />
       </h3>
       <p className={styles.status}>
         <StatusBadge statuses={routeStatuses} status={route.status} />
