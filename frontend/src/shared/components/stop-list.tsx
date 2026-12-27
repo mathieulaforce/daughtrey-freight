@@ -1,13 +1,13 @@
-import type { RouteStop } from "../../api/stage-coach-query";
+import { formatDateTime } from "../utils/format-date-time";
 import styles from "./stop-list.module.css";
 
-const etaFormat = new Intl.DateTimeFormat("en", {
-  dateStyle: "medium",
-  timeStyle: "short",
-});
-
 type StopListProps = {
-  stops: RouteStop[];
+  stops: {
+    id: string;
+    sequence: number;
+    location: string;
+    plannedEta: string;
+  }[];
 };
 
 export function StopList({ stops }: StopListProps) {
@@ -17,7 +17,7 @@ export function StopList({ stops }: StopListProps) {
         <li key={id} value={sequence}>
           {location}{" "}
           <time dateTime={plannedEta} className={styles.eta}>
-            {etaFormat.format(new Date(plannedEta))}
+            {formatDateTime(plannedEta)}
           </time>
         </li>
       ))}

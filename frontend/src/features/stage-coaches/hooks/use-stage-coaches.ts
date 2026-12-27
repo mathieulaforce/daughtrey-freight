@@ -1,15 +1,23 @@
-import { useQuery } from "@apollo/client/react";
+import type { StageCoachStatus } from "@/shared/constants/stage-coach-status";
+import type { ListParams } from "@/shared/hooks/use-list-params";
+import { useListQuery } from "@/shared/hooks/use-list-query";
 import { STAGE_COACHES_QUERY } from "../api/stage-coaches-query";
-import type { StageCoachListParams } from "./use-stage-coach-list-params";
 
-const PAGE_SIZE = 10;
+export const stageCoachSortFields = ["name", "maxWeightKg"] as const;
 
-export function useStageCoaches(params: StageCoachListParams) {
-  const { search, status, sortField, sortDirection, page } = params;
+export type StageCoachSortField = (typeof stageCoachSortFields)[number];
 
-  const { data, previousData, error, refetch } = useQuery(STAGE_COACHES_QUERY, {
-    variables: {
-      pagination: { offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE },
+export function useStageCoaches({
+  search,
+  status,
+  sortField,
+  sortDirection,
+  page,
+}: ListParams<StageCoachSortField, StageCoachStatus>) {
+  return useListQuery(
+    STAGE_COACHES_QUERY,
+    page,
+    {
       filters: {
         name: search ? { iContains: search } : undefined,
         status: status ? { exact: status } : undefined,
@@ -19,17 +27,6 @@ export function useStageCoaches(params: StageCoachListParams) {
           ? { name: sortDirection }
           : { maxWeightKg: sortDirection },
     },
-  });
-
-  // Keep the current rows on screen while the next page, sort or filter loads.
-  const list = (data ?? (error ? undefined : previousData))?.stageCoaches;
-  const totalCount = list?.totalCount ?? 0;
-
-  return {
-    stageCoaches: list?.results,
-    totalCount,
-    pageCount: Math.max(1, Math.ceil(totalCount / PAGE_SIZE)),
-    error,
-    refetch,
-  };
+    (data) => data.stageCoaches,
+  );
 }

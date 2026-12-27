@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { PageHeader } from '@/shared/components/page-header'
-import { paths } from './paths'
+import { paths } from '@/shared/constants/paths'
 
 export function NotFoundPage() {
   return (

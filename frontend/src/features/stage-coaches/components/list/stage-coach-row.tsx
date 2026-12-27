@@ -1,22 +1,23 @@
-import { Link } from "react-router";
+import { StageCoachLink } from "@/shared/components/stage-coach-link";
+import { StatusBadge } from "@/shared/components/status-badge";
+import { stageCoachStatuses } from "@/shared/constants/stage-coach-status";
 import type { StageCoachListItem } from "../../api/stage-coaches-query";
 import { formatWeight } from "../../format-weight";
-import { StageCoachStatusBadge } from "../stage-coach-status-badge";
 
 type StageCoachRowProps = {
   stageCoach: StageCoachListItem;
 };
 
 export function StageCoachRow({ stageCoach }: StageCoachRowProps) {
-  const { id, name, status, maxWeightKg, routes } = stageCoach;
+  const { status, maxWeightKg, routes } = stageCoach;
 
   return (
     <tr>
       <th scope="row">
-        <Link to={id}>{name}</Link>
+        <StageCoachLink stageCoach={stageCoach} />
       </th>
       <td>
-        <StageCoachStatusBadge status={status} />
+        <StatusBadge statuses={stageCoachStatuses} status={status} />
       </td>
       <td>{formatWeight(maxWeightKg)}</td>
       <td>{routes.map((route) => route.code).join(", ") || "None"}</td>

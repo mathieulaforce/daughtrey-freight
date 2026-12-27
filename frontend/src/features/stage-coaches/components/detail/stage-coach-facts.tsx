@@ -1,7 +1,9 @@
+import { Fact } from "@/shared/components/fact";
+import { FactList } from "@/shared/components/fact-list";
+import { StatusBadge } from "@/shared/components/status-badge";
+import { stageCoachStatuses } from "@/shared/constants/stage-coach-status";
 import type { StageCoachDetail } from "../../api/stage-coach-query";
 import { formatWeight } from "../../format-weight";
-import { StageCoachStatusBadge } from "../stage-coach-status-badge";
-import styles from "./stage-coach-facts.module.css";
 
 type StageCoachFactsProps = {
   stageCoach: StageCoachDetail;
@@ -9,13 +11,11 @@ type StageCoachFactsProps = {
 
 export function StageCoachFacts({ stageCoach }: StageCoachFactsProps) {
   return (
-    <dl className={styles.facts}>
-      <dt>Status</dt>
-      <dd>
-        <StageCoachStatusBadge status={stageCoach.status} />
-      </dd>
-      <dt>Max weight</dt>
-      <dd>{formatWeight(stageCoach.maxWeightKg)}</dd>
-    </dl>
+    <FactList>
+      <Fact label="Status">
+        <StatusBadge statuses={stageCoachStatuses} status={stageCoach.status} />
+      </Fact>
+      <Fact label="Max weight">{formatWeight(stageCoach.maxWeightKg)}</Fact>
+    </FactList>
   );
 }

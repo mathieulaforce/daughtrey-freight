@@ -1,7 +1,7 @@
 import { createBrowserRouter, Navigate } from "react-router";
 import { AppLayout } from "./layouts/app-layout";
 import { NotFoundPage } from "./not-found-page";
-import { paths } from "./paths";
+import { paths } from "@/shared/constants/paths";
 
 export const router = createBrowserRouter([
   {

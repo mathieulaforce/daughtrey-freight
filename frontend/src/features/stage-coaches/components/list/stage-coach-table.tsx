@@ -1,59 +1,39 @@
+import { DataTable } from "@/shared/components/list/data-table";
 import {
   SortableHeader,
-  type SortDirection,
-} from "@/shared/components/sortable-header";
+  type SortProps,
+} from "@/shared/components/list/sortable-header";
 import type { StageCoachListItem } from "../../api/stage-coaches-query";
-import type {
-  SortField,
-  StageCoachListParams,
-} from "../../hooks/use-stage-coach-list-params";
+import type { StageCoachSortField } from "../../hooks/use-stage-coaches";
 import { StageCoachRow } from "./stage-coach-row";
-import styles from "./stage-coach-table.module.css";
 
-type Sort = Pick<StageCoachListParams, "sortField" | "sortDirection">;
-
-type StageCoachTableProps = {
+type StageCoachTableProps = SortProps<StageCoachSortField> & {
   stageCoaches: StageCoachListItem[];
-  params: Sort;
-  onSortChange: (sort: Sort) => void;
 };
 
 export function StageCoachTable({
   stageCoaches,
-  params,
-  onSortChange,
+  ...sortProps
 }: StageCoachTableProps) {
-  function sortBy(sortField: SortField) {
-    return {
-      direction:
-        params.sortField === sortField ? params.sortDirection : undefined,
-      onSort: (sortDirection: SortDirection) =>
-        onSortChange({ sortField, sortDirection }),
-    };
-  }
-
   return (
-    <div
-      className={styles.wrapper}
-      role="region"
-      aria-label="Stage coaches"
-      tabIndex={0}
+    <DataTable
+      label="Stage coaches"
+      headers={
+        <>
+          <SortableHeader field="name" label="Name" {...sortProps} />
+          <th scope="col">Status</th>
+          <SortableHeader
+            field="maxWeightKg"
+            label="Max weight"
+            {...sortProps}
+          />
+          <th scope="col">Routes</th>
+        </>
+      }
     >
-      <table className={styles.table}>
-        <thead>
-          <tr>
-            <SortableHeader label="Name" {...sortBy("name")} />
-            <th scope="col">Status</th>
-            <SortableHeader label="Max weight" {...sortBy("maxWeightKg")} />
-            <th scope="col">Routes</th>
-          </tr>
-        </thead>
-        <tbody>
-          {stageCoaches.map((stageCoach) => (
-            <StageCoachRow key={stageCoach.id} stageCoach={stageCoach} />
-          ))}
-        </tbody>
-      </table>
-    </div>
+      {stageCoaches.map((stageCoach) => (
+        <StageCoachRow key={stageCoach.id} stageCoach={stageCoach} />
+      ))}
+    </DataTable>
   );
 }

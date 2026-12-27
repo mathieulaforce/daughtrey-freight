@@ -6,7 +6,6 @@ import type {
 
 export type StageCoachDetail = NonNullable<StageCoachQuery["stageCoach"]>;
 export type StageCoachRoute = StageCoachDetail["routes"][number];
-export type RouteStop = StageCoachRoute["stops"][number];
 
 export const STAGE_COACH_QUERY: TypedDocumentNode<
   StageCoachQuery,

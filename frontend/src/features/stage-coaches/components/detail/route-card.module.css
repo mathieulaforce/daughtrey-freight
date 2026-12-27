@@ -11,6 +11,5 @@
 }
 
 .status {
-  margin: 0 0 0.75rem;
-  color: var(--color-text-muted);
+  margin: 0.25rem 0 0.75rem;
 }

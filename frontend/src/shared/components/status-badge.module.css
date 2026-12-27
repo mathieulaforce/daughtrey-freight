@@ -5,17 +5,17 @@
   font-size: 0.875rem;
   white-space: nowrap;
 
-  &[data-status="AVAILABLE"] {
+  &:is([data-status="AVAILABLE"], [data-status="COMPLETED"]) {
     background: light-dark(#dcefdf, #1f3b27);
     color: light-dark(#1b5128, #a9dcb5);
   }
 
-  &[data-status="IN_TRANSIT"] {
+  &:is([data-status="IN_TRANSIT"], [data-status="ACTIVE"]) {
     background: light-dark(#dce8f6, #1d3350);
     color: light-dark(#1c4470, #abcdf2);
   }
 
-  &[data-status="MAINTENANCE"] {
+  &:is([data-status="MAINTENANCE"], [data-status="DELAYED"]) {
     background: light-dark(#f8e6cd, #46310f);
     color: light-dark(#6e420a, #efc98d);
   }

@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { paths } from "../paths";
+import { paths } from "@/shared/constants/paths";
 import styles from "./main-menu.module.css";
 
 const menuItems = [

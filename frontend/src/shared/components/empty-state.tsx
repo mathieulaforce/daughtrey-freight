@@ -1,9 +1,9 @@
-import styles from './empty-state.module.css'
+import styles from "./empty-state.module.css";
 
 type EmptyStateProps = {
-  message: string
-}
+  message: string;
+};
 
 export function EmptyState({ message }: EmptyStateProps) {
-  return <p className={styles.empty}>{message}</p>
+  return <p className={styles.empty}>{message}</p>;
 }
